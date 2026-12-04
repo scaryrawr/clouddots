@@ -36,4 +36,5 @@ brew install -y \
   copilot-cli@prerelease \
   neovim \
   uv \
-  worktrunk
+  worktrunk \
+  anomalyco/tap/opencode

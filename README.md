@@ -30,6 +30,7 @@ Scripts are organized by function for clarity and maintainability:
     - **setup/terminal/setup-bat.sh**: Configures bat theme.
   - **setup/ai/**: AI tooling config.
     - **setup/ai/setup-copilot.sh**: Merges the managed Copilot CLI settings into existing user settings, preserving unrelated settings and plugin entries.
+    - **setup/ai/setup-opencode.sh**: Configures OpenCode with sharing disabled.
   - **setup/shims/**: Command wrapper scripts symlinked to `~/.local/bin/`.
   - **setup/setup-editors.sh**, **setup/setup-terminal.sh**, **setup/setup-ai.sh**, **setup/setup-shims.sh**: Category runners.
 
@@ -48,7 +49,7 @@ Scripts are organized by function for clarity and maintainability:
 ## What it does in Codespaces & Devcontainers
 
 - **Automatic system package management** (apt/dnf): Installs core CLI tools for cloud development (fish, file, jq, ncat, time).
-- **Homebrew**: Installs development tools including ast-grep, fzf, eza, zoxide, ripgrep, bat, fd, git-delta, hunk, neovim, uv, copilot-cli, and worktrunk.
+- **Homebrew**: Installs development tools including ast-grep, fzf, eza, zoxide, ripgrep, bat, fd, git-delta, hunk, neovim, uv, copilot-cli, OpenCode, and worktrunk.
 - **fish shell**:
   - [fisher](https://github.com/jorgebucaran/fisher)
   - [tide](https://github.com/IlanCosman/tide) prompt
@@ -57,4 +58,4 @@ Scripts are organized by function for clarity and maintainability:
   - [zoxide.fish](https://github.com/scaryrawr/zoxide.fish)
   - [copilot.fish](https://github.com/scaryrawr/copilot.fish)
 - **Language tooling**: Language servers, formatters, and linters are supplied by the container or project environment, not installed globally by these dotfiles.
-- **AI tools**: copilot-cli (via Homebrew), with Anti-Slop from ScaryPilot and portable skills installed by `setup/ai/setup-skills.sh`.
+- **AI tools**: copilot-cli and OpenCode (via Homebrew), with Anti-Slop from ScaryPilot and portable skills installed by `setup/ai/setup-skills.sh`.
