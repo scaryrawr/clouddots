@@ -9,7 +9,6 @@ Files under `setup/config/` are checked-in source configs that setup scripts cop
 ### Layout
 
 1. Group by destination so the source tree mirrors where files land:
-   - `setup/config/herdr/config.toml` → `$HOME/.config/herdr/config.toml`
    - `setup/config/fish/conf.d/*.fish` → `$HOME/.config/fish/conf.d/`
    - `setup/config/bat/config` → `$HOME/.config/bat/config`
    - `setup/config/copilot/*` → `$HOME/.copilot/`

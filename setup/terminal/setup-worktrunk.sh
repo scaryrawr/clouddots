@@ -2,7 +2,7 @@
 set -e
 
 # Worktrunk shell integration
-# This configures worktrunk (wt) to work with bash, zsh, and fish shells
+# This configures worktrunk (wt) to work with bash and fish shells
 # The integration enables features like auto-cd and shell completions
 
 # Timeout for shell integration installation (prevents hanging on interactive prompts)
@@ -16,7 +16,6 @@ fi
 # Check if shell integration is already installed
 # Look for wt function/hooks in shell configs or config files
 if grep -qE "(function wt|wt\s*\(\))" "$HOME/.bashrc" 2>/dev/null || \
-   grep -qE "(function wt|wt\s*\(\))" "$HOME/.zshrc" 2>/dev/null || \
    [ -f "$HOME/.config/fish/functions/wt.fish" ]; then
   echo "Worktrunk shell integration already configured"
   exit 0

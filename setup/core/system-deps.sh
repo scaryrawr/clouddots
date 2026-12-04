@@ -11,7 +11,6 @@ export DEBIAN_FRONTEND="noninteractive"
 
 declare -A bin_to_pkg=(
   [fish]=fish
-  [zsh]=zsh
   [file]=file
   [jq]=jq
   [nc]=ncat
@@ -47,15 +46,9 @@ elif command -v dnf &>/dev/null; then
     sudo dnf install --skip-unavailable "${packages[@]}" -y
   fi
 
-  sudo dnf install -y git zsh gcc gcc-c++ which unzip jq gh
+  sudo dnf install -y git gcc gcc-c++ which unzip jq gh
 
 else
   echo "Unknown package manager"
   exit 1
 fi
-
-# Install Bun
-curl -fsSL https://bun.sh/install | bash
-
-# Make Bun available in the current shell session
-export PATH="$HOME/.bun/bin:$PATH"
