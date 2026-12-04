@@ -73,7 +73,6 @@ for path_entry in \
   "/opt/homebrew/bin" \
   "/home/linuxbrew/.linuxbrew/sbin" \
   "/home/linuxbrew/.linuxbrew/bin" \
-  "$HOME/.bun/bin" \
   "$HOME/go/bin" \
   "$HOME/.cargo/bin" \
   "$HOME/.npm-global/bin" \
@@ -131,8 +130,6 @@ if [[ $- == *i* ]]; then
     alias vi='nvim'
     alias vim='nvim'
   fi
-
-  [[ -f "$HOME/notification-sender.sh" ]] && source "$HOME/notification-sender.sh"
 fi
 # <<< clouddots <<<
 BASHRC
