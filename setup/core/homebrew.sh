@@ -33,7 +33,6 @@ brew install -y \
   fd \
   git-delta \
   modem-dev/tap/hunk \
-  copilot-cli@prerelease \
   neovim \
   uv \
   worktrunk \
