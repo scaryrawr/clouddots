@@ -62,7 +62,6 @@ cat >> "$bashenv_file" <<'BASHENV'
 # >>> clouddots >>>
 export EDITOR="${EDITOR:-nvim}"
 export VISUAL="${VISUAL:-$EDITOR}"
-export COPILOT_HOOK_ALLOW_LOCALHOST=1
 export BASH_ENV="${BASH_ENV:-$HOME/.bashenv}"
 export SHELL="$(command -v bash)"
 
