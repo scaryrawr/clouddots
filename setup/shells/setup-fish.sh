@@ -28,8 +28,11 @@ cp -f "$config_dir"/*.fish "$HOME/.config/fish/conf.d/"
 rm -f "$HOME/.config/fish/conf.d/ado-codespaces.fish"
 
 fish --command="curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher jorgebucaran/replay.fish scaryrawr/tide scaryrawr/codespace-nvm.fish scaryrawr/nvim.fish franciscolourenco/done </dev/null"
-fish --command="if fisher list | string match -q 'scaryrawr/artifacts-helper.fish'; fisher remove scaryrawr/artifacts-helper.fish </dev/null; end"
-fish --command="if fisher list | string match -q 'scaryrawr/copilot.fish'; fisher remove scaryrawr/copilot.fish </dev/null; end"
+# Remove fisher plugins installed by older clouddots versions.
+legacy_fisher_plugins=(scaryrawr/artifacts-helper.fish scaryrawr/copilot.fish)
+for legacy_fisher_plugin in "${legacy_fisher_plugins[@]}"; do
+  fish --command="if fisher list | string match -q '$legacy_fisher_plugin'; fisher remove $legacy_fisher_plugin </dev/null; end"
+done
 fish --command='if set --query --universal COPILOT_HOOK_ALLOW_LOCALHOST; set --erase --universal COPILOT_HOOK_ALLOW_LOCALHOST; end'
 fish --command="tide configure --auto --style=Rainbow --prompt_colors='16 colors' --show_time='24-hour format' --rainbow_prompt_separators=Round --powerline_prompt_heads=Round --powerline_prompt_tails=Fade --powerline_prompt_style='Two lines, character and frame' --prompt_connection=Disconnected --powerline_right_prompt_frame=No --prompt_spacing=Compact --icons='Many icons' --transient=Yes"
 fish --command="command -q zoxide && fisher install scaryrawr/zoxide.fish </dev/null"
