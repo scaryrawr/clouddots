@@ -23,6 +23,14 @@ export GIT_CONFIG_COUNT=1
 export GIT_CONFIG_KEY_0=merge.conflictstyle
 export GIT_CONFIG_VALUE_0=diff3
 
+# opencode-v2 conflicts with any formula that installs the `opencode` binary:
+# the old v1 tap formula, or homebrew/core's opencode.
+for formula in anomalyco/tap/opencode opencode; do
+  if brew list --formula "$formula" >/dev/null 2>&1; then
+    brew uninstall --formula "$formula"
+  fi
+done
+
 brew install -y \
   ast-grep \
   fzf \
@@ -36,4 +44,4 @@ brew install -y \
   neovim \
   uv \
   worktrunk \
-  anomalyco/tap/opencode
+  anomalyco/tap/opencode-v2
